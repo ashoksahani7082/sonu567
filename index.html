@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b1b">
+  <meta name="description" content="Sonu567 — download the Android app.">
+  <title>Sonu567 | Official App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#061b1b;--line:rgba(0,190,178,.34);--accent:#008780;--accent2:#ffd400;--text:#f4fffd;--muted:#b2d0cb}
+    *{box-sizing:border-box}
+    html{min-height:100%;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 18px;color:var(--text);font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 8%,rgba(0,135,128,.24),transparent 38%),radial-gradient(ellipse at 10% 85%,rgba(0,95,88,.24),transparent 34%),linear-gradient(145deg,#04100f 0%,#0b2927 52%,#061311 100%)}
+    .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.5;animation:float 12s ease-in-out infinite}
+    .orb.one{width:230px;height:230px;background:rgba(0,135,128,.18);top:8%;left:-90px}
+    .orb.two{width:300px;height:300px;background:rgba(0,105,98,.18);bottom:-110px;right:-90px;animation-delay:-5s}
+    .orb.three{width:90px;height:90px;background:rgba(255,212,0,.10);top:18%;right:13%;animation-delay:-8s}
+    @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-24px,0)}}
+    .wrap{width:min(100%,460px);position:relative;z-index:1}
+    .topline{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:20px;color:#b9d9d4;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700}
+    .topline:before,.topline:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--accent))}
+    .topline:after{transform:scaleX(-1)}
+    .card{position:relative;text-align:center;padding:36px 28px 30px;border-radius:28px;background:linear-gradient(145deg,rgba(0,67,65,.88),rgba(5,29,32,.93));border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .card:before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(135deg,rgba(0,190,178,.68),transparent 38%,transparent 68%,rgba(255,212,0,.42));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+    .logo-ring{width:156px;height:156px;margin:0 auto 25px;padding:5px;border-radius:50%;background:linear-gradient(145deg,#006d68,#00a69c 45%,#004b49);box-shadow:0 0 0 4px rgba(0,135,128,.12),0 0 28px rgba(0,135,128,.2)}
+    .logo-inner{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#e4f5f2);overflow:hidden;border:2px solid rgba(255,212,0,.7)}
+    .logo-inner span{color:#006d68;font-size:48px;line-height:1;font-weight:900;letter-spacing:-2px;text-shadow:3px 3px 0 rgba(255,212,0,.55)}
+    h1{margin:0;font-size:clamp(29px,7vw,36px);line-height:1.15;letter-spacing:-1.2px;font-weight:800}
+    h1 span{color:var(--accent2)}
+    .subtitle{color:var(--muted);font-size:14px;line-height:1.7;margin:13px auto 22px;max-width:320px}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;margin-bottom:25px;border:1px solid rgba(0,190,178,.28);border-radius:30px;color:#d8f5ef;background:rgba(0,135,128,.12);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#ffd400;box-shadow:0 0 10px #ffd400}
+    .download{display:flex;justify-content:center;align-items:center;gap:11px;width:100%;min-height:58px;padding:15px 20px;border-radius:15px;color:#18312e;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:.2px;background:linear-gradient(100deg,#ffd400,#ffe76a);box-shadow:0 9px 28px rgba(255,212,0,.2),inset 0 1px rgba(255,255,255,.65);transition:transform .2s ease,box-shadow .2s ease}
+    .download:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,212,0,.3)}
+    .download:active{transform:translateY(0)}
+    .download:focus-visible{outline:3px solid white;outline-offset:4px}
+    .download svg{width:20px;height:20px}
+    .file-note{margin:12px 0 0;color:#91b1ac;font-size:11px}
+    .divider{height:1px;margin:27px 0 22px;background:linear-gradient(90deg,transparent,rgba(0,190,178,.28),transparent)}
+    .steps-title{margin:0 0 15px;color:#e1f4f0;font-size:13px;font-weight:700}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .step{padding:13px 7px;border:1px solid rgba(0,190,178,.22);border-radius:13px;background:rgba(255,255,255,.025)}
+    .step b{display:grid;place-items:center;width:25px;height:25px;margin:0 auto 8px;border-radius:50%;color:#18312e;background:var(--accent2);font-size:11px}
+    .step span{display:block;color:#b8d1cc;font-size:10px;line-height:1.45}
+    .credit{text-align:center;margin:0;color:#789b95;font-size:11px;letter-spacing:.2px;position:relative;z-index:1}
+    .credit a{color:#b8d1cc;font-weight:700;text-decoration:none}
+    @media(max-width:380px){body{padding:18px 12px}.card{padding:30px 19px 24px}.logo-ring{width:138px;height:138px}.steps{gap:6px}.step{padding:11px 4px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','4188204764642836');fbq('track','PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4188204764642836&ev=PageView&noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i class="orb one"></i><i class="orb two"></i><i class="orb three"></i></div>
+  <main class="wrap">
+    <div class="topline">Welcome to</div>
+    <section class="card" aria-label="Sonu567 app download">
+      <div class="logo-ring"><div class="logo-inner"><span>S567</span></div></div>
+      <h1>Sonu <span>567</span></h1>
+      <p class="subtitle">Your app is ready. Download the Android application using the button below.</p>
+      <div class="status"><i class="dot"></i> Android app available</div>
+      <a class="download" href="./sonu567.apk" download="sonu567.apk">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download APK
+      </a>
+      <p class="file-note">Android application package • Direct download</p>
+      <div class="divider"></div>
+      <p class="steps-title">How to install</p>
+      <div class="steps">
+        <div class="step"><b>1</b><span>Tap Download APK</span></div>
+        <div class="step"><b>2</b><span>Open the downloaded file</span></div>
+        <div class="step"><b>3</b><span>Follow install prompt</span></div>
+      </div>
+    </section>
+    <footer class="credit">© <span id="year"></span> Sonu567. All rights reserved. · Ads Managed by <a href="https://primeboostmedia.site" target="_blank" rel="noopener noreferrer">PrimeBoostMedia</a></footer>
+  </main>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
